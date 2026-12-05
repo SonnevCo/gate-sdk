@@ -1,0 +1,53 @@
+name: Publish to GitHub Packages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish-gpr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.5.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: "@sonnevco"
+      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm -r run build
+      - name: Scope packages to @sonnevco for GitHub Packages registry linking
+        run: |
+          node -e '
+            const fs = require("fs");
+            const pkgs = ["packages/core/package.json", "packages/sdk/package.json", "packages/mcp-proxy/package.json", "packages/gate-connect/package.json"];
+            for (const p of pkgs) {
+              const j = JSON.parse(fs.readFileSync(p, "utf8"));
+              j.name = j.name.replace(/^@sonnevhq\//, "@sonnevco/");
+              j.publishConfig = { registry: "https://npm.pkg.github.com" };
+              if (j.dependencies) {
+                for (const [k, v] of Object.entries(j.dependencies)) {
+                  if (k.startsWith("@sonnevhq/")) {
+                    delete j.dependencies[k];
+                    j.dependencies[k.replace(/^@sonnevhq\//, "@sonnevco/")] = v === "workspace:*" ? "^" + j.version : v;
+                  }
+                }
+              }
+              fs.writeFileSync(p, JSON.stringify(j, null, 2) + "\n");
+            }
+          '
+      - name: Publish to GitHub Packages (skip already-published versions)
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for pkg in packages/core packages/sdk packages/mcp-proxy packages/gate-connect; do
+            pnpm --dir "$pkg" publish --no-git-checks || true
+          done

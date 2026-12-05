@@ -1,0 +1,79 @@
+{
+  "name": "@sonnevhq/gate",
+  "version": "0.2.2",
+  "description": "Official TypeScript SDK for Sonnev Gate — deterministic policy execution barrier and tamper-evident audit ledger for AI agents",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "gate": "./dist/cli/index.js",
+    "sonnev-gate": "./dist/cli/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run --passWithNoTests",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sonnevhq/core": "workspace:*",
+    "yaml": "^2.7.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  },
+  "author": "Sonnev",
+  "license": "Apache-2.0",
+  "homepage": "https://gate.sonnev.com/docs",
+  "bugs": "https://github.com/SonnevCo/gate-sdk/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SonnevCo/gate-sdk.git",
+    "directory": "packages/sdk"
+  },
+  "keywords": [
+    "sonnev",
+    "gate",
+    "ai-agents",
+    "agent-control-plane",
+    "agent-security",
+    "ai-governance",
+    "policy-engine",
+    "guardrails",
+    "human-in-the-loop",
+    "approvals",
+    "tool-execution",
+    "fail-closed",
+    "langchain",
+    "openai",
+    "anthropic",
+    "vercel-ai",
+    "mcp",
+    "composio",
+    "audit-log",
+    "typescript-sdk"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "name": "@sonnevhq/core",
+  "version": "0.2.2",
+  "description": "Deterministic policy engine, shared types, and tamper-evident audit chain for Sonnev Gate",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "yaml": "^2.7.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  },
+  "author": "Sonnev",
+  "license": "Apache-2.0",
+  "homepage": "https://gate.sonnev.com/docs",
+  "bugs": "https://github.com/SonnevCo/gate-sdk/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SonnevCo/gate-sdk.git",
+    "directory": "packages/core"
+  },
+  "keywords": [
+    "sonnev",
+    "gate",
+    "ai-agents",
+    "agent-control-plane",
+    "agent-security",
+    "ai-governance",
+    "policy-engine",
+    "guardrails",
+    "deterministic",
+    "fail-closed",
+    "llm-security",
+    "tool-execution",
+    "audit-log",
+    "tamper-evident",
+    "sha256",
+    "ed25519",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

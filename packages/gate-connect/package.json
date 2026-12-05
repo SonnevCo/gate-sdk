@@ -1,0 +1,57 @@
+{
+  "name": "@sonnevhq/gate-connect",
+  "version": "0.1.2",
+  "description": "Embeddable hosted authorization and consent SDK for SONNEV Gate (React, Vue, Svelte, Web Components, Vanilla JS).",
+  "license": "Apache-2.0",
+  "homepage": "https://gate.sonnev.com/docs",
+  "bugs": "https://github.com/SonnevCo/gate-sdk/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SonnevCo/gate-sdk.git",
+    "directory": "packages/gate-connect"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "sonnev",
+    "gate",
+    "gate-connect",
+    "ai-agents",
+    "agent-control-plane",
+    "oauth2",
+    "hosted-auth",
+    "consent",
+    "agent-permissions",
+    "scoped-grants",
+    "composio",
+    "ai-governance",
+    "react",
+    "vue",
+    "svelte",
+    "web-components",
+    "typescript-sdk"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^3.2.7"
+  }
+}

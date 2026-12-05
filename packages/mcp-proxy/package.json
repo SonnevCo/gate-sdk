@@ -1,0 +1,77 @@
+{
+  "name": "@sonnevhq/mcp-proxy",
+  "version": "0.2.2",
+  "description": "Model Context Protocol (MCP) and inline HTTP governance proxy CLI for Sonnev Gate",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "mcp-proxy": "dist/cli.js",
+    "sonnev-mcp-proxy": "dist/cli.js",
+    "sonnev-gate": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run --passWithNoTests",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sonnevhq/core": "workspace:*",
+    "@sonnevhq/gate": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  },
+  "author": "Sonnev",
+  "license": "Apache-2.0",
+  "homepage": "https://gate.sonnev.com/docs",
+  "bugs": "https://github.com/SonnevCo/gate-sdk/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SonnevCo/gate-sdk.git",
+    "directory": "packages/mcp-proxy"
+  },
+  "keywords": [
+    "sonnev",
+    "gate",
+    "mcp",
+    "model-context-protocol",
+    "mcp-proxy",
+    "mcp-gateway",
+    "ai-agents",
+    "agent-security",
+    "agent-governance",
+    "claude-desktop",
+    "claude-code",
+    "cursor",
+    "chatgpt",
+    "codex",
+    "http-proxy",
+    "reverse-proxy",
+    "guardrails",
+    "human-in-the-loop",
+    "policy-engine"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
