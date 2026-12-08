@@ -1,0 +1,96 @@
+{
+  "author": "Sonnev",
+  "authorUrl": "https://github.com/SonnevCo",
+  "category": "developer",
+  "cloudEndpoint": "https://gate.sonnev.com/api/v1/mcp",
+  "description": "Universal control plane for autonomous AI agents. Govern Gmail, Slack, GitHub, Stripe, Linear, Notion, HubSpot, and custom REST/OpenAPI/MCP apps behind deterministic policies, human-in-the-loop approvals, an AES-256-GCM credential vault, and Ed25519 signed receipts.",
+  "homepage": "https://gate.sonnev.com",
+  "icon": "https://gate.sonnev.com/icon-512.png",
+  "identifier": "sonnev-gate-mcp",
+  "name": "SONNEV Gate",
+  "tags": [
+    "security",
+    "governance",
+    "ai-agents",
+    "policy-engine",
+    "human-in-the-loop",
+    "oauth",
+    "audit",
+    "mcp-gateway"
+  ],
+  "tools": [
+    {
+      "name": "list_connections",
+      "description": "Discover active application connections authorized for this agent (never exposes credentials).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "description": "Optional provider filter (e.g. gmail, github, slack)"
+          }
+        }
+      }
+    },
+    {
+      "name": "get_agent_access",
+      "description": "Inspect this agent's current permission levels and allowed/denied actions across connected applications.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "connectionId": {
+            "type": "string",
+            "description": "Optional specific connection ID"
+          }
+        }
+      }
+    },
+    {
+      "name": "find_available_actions",
+      "description": "List available actions, READ/WRITE/DELETE classifications, risk levels, and input schemas for a provider.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "description": "Provider ID (gmail, google_calendar, google_drive, slack, github, linear, notion, stripe, hubspot, or custom:<slug>)"
+          }
+        },
+        "required": [
+          "provider"
+        ]
+      }
+    },
+    {
+      "name": "execute_action",
+      "description": "Execute an authorized action against a connected application through the SONNEV Gate deterministic policy barrier.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "connectionId": {
+            "type": "string",
+            "description": "Target application connection ID"
+          },
+          "provider": {
+            "type": "string",
+            "description": "Provider ID"
+          },
+          "actionId": {
+            "type": "string",
+            "description": "Provider action ID (e.g. messages.list, issues.create)"
+          },
+          "params": {
+            "type": "object",
+            "description": "Action parameters matching the action schema"
+          }
+        },
+        "required": [
+          "connectionId",
+          "provider",
+          "actionId"
+        ]
+      }
+    }
+  ],
+  "version": "0.2.0"
+}
