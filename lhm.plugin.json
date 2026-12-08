@@ -3,6 +3,13 @@
   "authorUrl": "https://github.com/SonnevCo",
   "category": "developer",
   "cloudEndpoint": "https://gate.sonnev.com/api/v1/mcp",
+  "stdio": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@sonnevhq/mcp-proxy"
+    ]
+  },
   "description": "Universal control plane for autonomous AI agents. Govern Gmail, Slack, GitHub, Stripe, Linear, Notion, HubSpot, and custom REST/OpenAPI/MCP apps behind deterministic policies, human-in-the-loop approvals, an AES-256-GCM credential vault, and Ed25519 signed receipts.",
   "homepage": "https://gate.sonnev.com",
   "icon": "https://gate.sonnev.com/icon-512.png",
@@ -129,5 +136,5 @@
       }
     }
   ],
-  "version": "0.2.2"
+  "version": "0.2.3"
 }
