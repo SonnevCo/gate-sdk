@@ -1,5 +1,7 @@
 # SONNEV Gate — Universal Agent Control Plane SDKs & Proxies
 
+[![MCP Badge](https://lobehub.com/badge/mcp/sonnev-gate-mcp)](https://lobehub.com/mcp/sonnev-gate-mcp)
+
 **Agents act. Gate decides.**
 
 Official open-source packages for **[SONNEV Gate](https://gate.sonnev.com)** — the universal control plane for autonomous AI agents. Connect 16+ agent platforms via OAuth 2.1 Remote MCP, govern built-in and custom REST/OpenAPI/MCP apps behind a fail-closed policy boundary, require human sign-off on sensitive actions, and produce verifiable Ed25519 cryptographic receipts.

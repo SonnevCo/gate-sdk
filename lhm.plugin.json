@@ -8,6 +8,43 @@
   "icon": "https://gate.sonnev.com/icon-512.png",
   "identifier": "sonnev-gate-mcp",
   "name": "SONNEV Gate",
+  "prompts": [
+    {
+      "name": "plan_governed_action",
+      "description": "Inspect authorized connections and available actions before proposing a safe, policy-compliant external action.",
+      "arguments": [
+        {
+          "name": "goal",
+          "description": "The real-world action the user wants to accomplish",
+          "required": true
+        },
+        {
+          "name": "provider",
+          "description": "Target application provider (e.g. gmail, github, stripe)",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "audit_agent_access",
+      "description": "Summarize this agent's least-privilege grants, READ/WRITE/DELETE permissions, and restricted actions.",
+      "arguments": []
+    }
+  ],
+  "resources": [
+    {
+      "name": "Supported Application Providers",
+      "description": "Catalog of built-in providers and action classifications governed by SONNEV Gate.",
+      "uri": "gate://providers",
+      "mimeType": "application/json"
+    },
+    {
+      "name": "Agent Access & Permission Summary",
+      "description": "Active organization, preset, and governance boundary metadata for the authenticated MCP session.",
+      "uri": "gate://access-summary",
+      "mimeType": "application/json"
+    }
+  ],
   "tags": [
     "security",
     "governance",
@@ -92,5 +129,5 @@
       }
     }
   ],
-  "version": "0.2.0"
+  "version": "0.2.1"
 }
