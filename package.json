@@ -1,8 +1,15 @@
 {
   "name": "sonnev-gate-sdk",
-  "version": "0.2.1",
+  "version": "0.2.3",
   "private": true,
   "description": "Official open-source TypeScript SDKs, policy engine, MCP/HTTP proxy, and Gate Connect SDK for SONNEV Gate",
+  "author": "Sonnev",
+  "license": "Apache-2.0",
+  "homepage": "https://gate.sonnev.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SonnevCo/gate-sdk.git"
+  },
   "scripts": {
     "build": "pnpm -r run build",
     "test": "pnpm -r run test",
