@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" role="img" aria-label="Animated SONNEV Gate terminal showing doctor scan, approval pause, and Ed25519 receipt verification">
+  <style>
+    .slide { opacity: 0; animation: show 12s infinite; }
+    .s1 { animation-delay: 0s; }
+    .s2 { animation-delay: 4s; }
+    .s3 { animation-delay: 8s; }
+    @keyframes show {
+      0%, 3% { opacity: 0; }
+      6%, 30% { opacity: 1; }
+      33%, 100% { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .slide { animation: none; opacity: 0; }
+      .s1 { opacity: 1; }
+    }
+  </style>
+
+  <rect width="960" height="300" rx="18" fill="#090A0D" stroke="rgba(255,255,255,0.12)"/>
+  <rect width="960" height="36" rx="18" fill="#14161A"/>
+  <rect y="18" width="960" height="18" fill="#14161A"/>
+  <line x1="0" y1="36" x2="960" y2="36" stroke="rgba(255,255,255,0.08)"/>
+  <circle cx="22" cy="18" r="4.5" fill="#5F636E"/>
+  <circle cx="38" cy="18" r="4.5" fill="#5F636E"/>
+  <circle cx="54" cy="18" r="4.5" fill="#5F636E"/>
+  <text x="80" y="22" fill="#A3A6AE" font-family="ui-monospace, Menlo, monospace" font-size="11.5">sonnev-gate · deterministic control plane (fail-closed)</text>
+
+  <!-- Frame 1: gate doctor -->
+  <g class="slide s1" font-family="ui-monospace, Menlo, monospace" font-size="13">
+    <text x="28" y="72" fill="#F9EAD6">$ npx -y @sonnevhq/gate doctor</text>
+    <text x="28" y="104" fill="#A3A6AE">Scanning agent repository for ungoverned tools &amp; raw API keys...</text>
+    <text x="28" y="132" fill="#E08A7C">[WARN] src/tools/stripe.ts:42  ungoverned transfer_funds() call</text>
+    <text x="28" y="158" fill="#E08A7C">[WARN] src/tools/db.ts:19      raw SQL mutation without policy guard</text>
+    <text x="28" y="184" fill="#7FC8A0">[OK  ] OAuth 2.1 MCP gateway ready -&gt; https://gate.sonnev.com/api/v1/mcp</text>
+    <text x="28" y="214" fill="#F5F1EA">Run `gate.wrap("transfer_funds", fn)` or route via `@sonnevhq/mcp-proxy`.</text>
+  </g>
+
+  <!-- Frame 2: Human approval barrier -->
+  <g class="slide s2" font-family="ui-monospace, Menlo, monospace" font-size="13">
+    <text x="28" y="72" fill="#F9EAD6">[AGENT] invoking send_payment({ amount: 2850, to: "acct_northwind" })</text>
+    <text x="28" y="104" fill="#F9EAD6">[GATE ] policy: transfer_ceiling ($500) EXCEEDED -&gt; status: PENDING_APPROVAL</text>
+    <text x="28" y="132" fill="#A3A6AE">[GATE ] execution halted (fail-closed) · alert sent to Slack + @SonnevGateApprovalsBot</text>
+    <text x="28" y="164" fill="#7FC8A0">[HUMAN] operator@company.com signed approval (id: act_9f2b4c1d)</text>
+    <text x="28" y="192" fill="#7FC8A0">[GATE ] downstream transfer executed · verify() hook passed</text>
+    <text x="28" y="220" fill="#B39C89">[VAULT] raw Stripe secret never entered LLM context or logs</text>
+  </g>
+
+  <!-- Frame 3: Audit ledger & receipt -->
+  <g class="slide s3" font-family="ui-monospace, Menlo, monospace" font-size="13">
+    <text x="28" y="72" fill="#F9EAD6">$ curl -s https://gate.sonnev.com/api/v1/audit/verify</text>
+    <text x="28" y="104" fill="#7FC8A0">{ "chain_intact": true, "records_verified": 1482, "broken_links": 0 }</text>
+    <text x="28" y="136" fill="#A3A6AE">latest_hash : sha256:9c8e14a7b5d02f4e1a...319b0c</text>
+    <text x="28" y="162" fill="#A3A6AE">signature   : ed25519:valid (key: /.well-known/sonnev-gate-keys.json)</text>
+    <text x="28" y="188" fill="#7FC8A0">ssrf_guard  : HTTPS-only · private IP + metadata blocks active</text>
+    <text x="28" y="218" fill="#F5F1EA"># Offline-verifiable cryptographic proof for every autonomous agent action.</text>
+  </g>
+
+  <text x="28" y="280" fill="#5F636E" font-family="ui-monospace, Menlo, monospace" font-size="11">gate.sonnev.com · github.com/SonnevCo/gate-sdk · @sonnevhq/gate</text>
+</svg>

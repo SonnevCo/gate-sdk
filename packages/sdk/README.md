@@ -1,111 +1,200 @@
-# @sonnevhq/gate
+<p align="center">
+  <a href="https://gate.sonnev.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SonnevCo/gate-sdk/main/assets/hero-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/SonnevCo/gate-sdk/main/assets/hero-light.svg" />
+      <img alt="SONNEV Gate — Agents act. Gate decides." src="https://raw.githubusercontent.com/SonnevCo/gate-sdk/main/assets/hero-dark.svg" width="100%" />
+    </picture>
+  </a>
+</p>
 
-> **Deterministic Execution Barrier & Tamper-Evident Audit Ledger for Autonomous AI Agents.**
+<p align="center">
+  <a href="https://www.npmjs.com/package/@sonnevhq/gate"><img src="https://img.shields.io/npm/v/@sonnevhq/gate?style=flat-square&label=npm%20%40sonnevhq%2Fgate&labelColor=181818&color=F9EAD6" alt="npm version" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-7FC8A0?style=flat-square&labelColor=181818" alt="License: Apache-2.0" /></a>
+  <a href="https://gate.sonnev.com/docs"><img src="https://img.shields.io/badge/MCP-OAuth%202.1%20HTTP%20%2B%20Stdio-F5F1EA?style=flat-square&labelColor=181818" alt="MCP Support" /></a>
+  <a href="https://lobehub.com/mcp/sonnev-gate-mcp"><img src="https://lobehub.com/badge/mcp/sonnev-gate-mcp" alt="LobeHub MCP Badge" /></a>
+</p>
 
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-
-`@sonnevhq/gate` is the official TypeScript SDK for **SONNEV Gate**. It intercepts tool execution calls from autonomous LLM agents (LangChain, OpenAI Agents, CrewAI, Vercel AI SDK), evaluates arguments against deterministic policy rules, halts critical actions for human-in-the-loop authorization, and records every request in a tamper-evident SHA-256 hash-chained audit ledger.
+<p align="center">
+  <a href="#30-second-quickstart">Quickstart</a> ·
+  <a href="#pick-your-integration-path">Integration Paths</a> ·
+  <a href="#packages">Packages</a> ·
+  <a href="#mcp-capabilities">MCP Surface</a> ·
+  <a href="#trust-security--cryptographic-invariants">Security</a> ·
+  <a href="#more-by-sonnev">More by SONNEV</a>
+</p>
 
 ---
 
-## Key Capabilities
+**Agents act. Gate decides.**
 
-- **Fail-Closed Execution Barrier**: Any network partition, policy mismatch, or rate limit fails closed. The tool never executes unless explicitly allowed.
-- **Human-in-the-Loop Approval Queue**: High-value disbursements, database mutations, or sensitive API calls pause until signed off by an authorized operator in the Gate Dashboard.
-- **Client Boundary Interception & Gateway Proxy Modes**: Wrap functions in-process for sub-millisecond evaluation, or route credentials behind Gate Proxy so autonomous agents never touch raw downstream secrets.
-- **Customer-Defined Verification Hooks**: Inject secondary confirmation logic (e.g. verifying database state, bank webhooks, or balance thresholds) before reporting completion.
-- **Tamper-Evident SHA-256 Audit Ledger**: Every action, policy evaluation, and operator decision is recorded in an unbroken cryptographic hash chain.
+Prompt guardrails inspect text probabilistically and fail the moment an injection lands. **[SONNEV Gate](https://gate.sonnev.com)** is the deterministic execution barrier, OAuth 2.1 Remote MCP gateway, human-in-the-loop approval plane, and tamper-evident Ed25519 + SHA-256 audit ledger that governs what autonomous AI agents are actually allowed to execute in production.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/SonnevCo/gate-sdk/main/assets/flow-demo.svg" alt="Animated SONNEV Gate workflow: doctor scan, fail-closed human approval pause, and Ed25519 audit verification" width="100%" />
+</p>
 
 ---
 
-## Installation
+## 30-Second Quickstart
+
+- **Interactive Sandbox (zero install):** [gate.sonnev.com/demo](https://gate.sonnev.com/demo)
+- **Interactive Tutorial (Cursor-Guided Walkthrough):** [contact.sonnev.com/tutorials#gate](https://contact.sonnev.com/tutorials#gate)
+- **Hosted Remote MCP Endpoint (Streamable HTTP):** `https://gate.sonnev.com/api/v1/mcp`
+- **Scan your agent repo for ungoverned tools & leaked API keys:**
 
 ```bash
-npm install @sonnevhq/gate
-# or
+npx -y @sonnevhq/gate doctor
+```
+
+---
+
+## Pick Your Integration Path
+
+### 1. Remote Streamable HTTP MCP (Claude, ChatGPT, Cursor, Windsurf, LobeHub)
+
+Connect directly to Gate's OAuth 2.1 Streamable HTTP MCP endpoint with header-only Bearer auth:
+
+```json
+{
+  "mcpServers": {
+    "sonnev-gate": {
+      "url": "https://gate.sonnev.com/api/v1/mcp",
+      "transport": "streamable-http",
+      "headers": {
+        "Authorization": "Bearer ${SONNEV_GATE_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+### 2. Local Stdio MCP Proxy (`@sonnevhq/mcp-proxy`)
+
+For desktop MCP hosts that require stdio transport:
+
+```json
+{
+  "mcpServers": {
+    "sonnev-gate": {
+      "command": "npx",
+      "args": ["-y", "@sonnevhq/mcp-proxy", "--gate-url", "https://gate.sonnev.com"],
+      "env": {
+        "SONNEV_GATE_API_KEY": "${SONNEV_GATE_API_KEY}"
+      }
+    }
+  }
+}
+```
+
+### 3. TypeScript SDK (`@sonnevhq/gate`)
+
+Wrap any payment, SQL, email, or cloud tool in a fail-closed execution barrier:
+
+```bash
 pnpm add @sonnevhq/gate
 ```
 
----
-
-## Quickstart
-
-### 1. Initialize the Gate Client
-
-```typescript
+```ts
 import { SonnevGate } from "@sonnevhq/gate";
 
 const gate = new SonnevGate({
-  endpoint: process.env.SONNEV_GATE_URL || "https://gate.sonnev.com",
-  apiKey: process.env.SONNEV_GATE_API_KEY, // Agent API Key starting with sg_...
+  gatewayUrl: "https://gate.sonnev.com",
+  apiKey: process.env.SONNEV_GATE_API_KEY!,
+  mode: "fail-closed",
 });
-```
 
-### 2. Guard Tools with `gate.wrap`
-
-Wrap your raw tool execution logic with Gate's deterministic wrapper:
-
-```typescript
-// Define your underlying tool logic (e.g., Stripe, Twilio, SQL, Cloud APIs)
-async function executeStripeTransfer(params: {
-  amount: number;
-  recipient: string;
-}) {
-  return await stripe.transfers.create({
-    amount: params.amount,
-    currency: "usd",
-    destination: params.recipient,
-  });
-}
-
-// Wrap with Gate fail-closed barrier
-export const sendPaymentTool = gate.wrap(
-  executeStripeTransfer,
-  {
-    tool: "send_payment",
-    action: "transfer",
-    pollIntervalMs: 2000,       // Polling frequency while pending operator approval
-    approvalTimeoutMs: 15 * 60 * 1000, // 15-minute timeout window before auto-rejecting
-    // Optional: Customer-defined verification hook
-    verify: async (output) => {
-      return Boolean(output && output.id);
-    },
+export const safeTransfer = gate.wrap(
+  "transfer_funds",
+  async (params: { amount: number; to: string }) => {
+    // Only executes if Gate policy allows or an authenticated human operator approves
+    return { transferred: params.amount, to: params.to };
   }
 );
+```
 
-// Agent invokes the guarded tool normally:
-const result = await sendPaymentTool({
-  amount: 250, // <= $500 executes immediately according to policy
-  recipient: "acct_1234567890",
+### 4. Embeddable User OAuth Consent (`@sonnevhq/gate-connect`)
+
+Let end users grant scoped, revocable app access to your agents in one modal:
+
+```bash
+pnpm add @sonnevhq/gate-connect
+```
+
+```ts
+import { openGateConnect } from "@sonnevhq/gate-connect";
+
+await openGateConnect({
+  clientId: "your_connect_client_id",
+  redirectUri: "https://yourapp.com/gate/callback",
+  requestedApps: [
+    { provider: "gmail", permissionLevel: "READ_ONLY", reason: "Summarize inbox" },
+    { provider: "github", permissionLevel: "READ_WRITE", reason: "Create pull requests" },
+  ],
 });
 ```
 
 ---
 
-## What Happens When Human Approval is Required?
+## Packages
 
-When an action exceeds automated thresholds (e.g., wiring `$2,850` when the policy ceiling is `$500`):
-
-1. **Gate Gateway Halts Execution**: The gateway records the request and marks it `pending_approval`.
-2. **Notification Dispatched**: Real-time notifications (Resend Email & Webhooks) alert operators.
-3. **SDK Polls**: The `sendPaymentTool` promise pauses execution, periodically polling Gate until decision.
-4. **Operator Approves or Rejects**:
-   - If **Approved**: The promise resolves and executes the underlying function.
-   - If **Rejected or Expired**: The promise throws an `ApprovalRejectedError` or `ApprovalTimeoutError` and execution is cancelled.
+| Package | Responsibility | npm |
+| :--- | :--- | :--- |
+| [`@sonnevhq/core`](./packages/core) | Deterministic policy engine, parameter schemas, redaction, Ed25519 receipts, and SHA-256 audit chain | [![npm](https://img.shields.io/npm/v/@sonnevhq/core?style=flat-square&labelColor=181818&color=F9EAD6)](https://www.npmjs.com/package/@sonnevhq/core) |
+| [`@sonnevhq/gate`](./packages/sdk) | TypeScript SDK, LangChain / OpenAI / Anthropic / Vercel AI adapters, and `gate doctor` CLI | [![npm](https://img.shields.io/npm/v/@sonnevhq/gate?style=flat-square&labelColor=181818&color=F9EAD6)](https://www.npmjs.com/package/@sonnevhq/gate) |
+| [`@sonnevhq/mcp-proxy`](./packages/mcp-proxy) | Stdio MCP proxy and inline HTTP governance reverse proxy (`sonnev-gate proxy`) | [![npm](https://img.shields.io/npm/v/@sonnevhq/mcp-proxy?style=flat-square&labelColor=181818&color=F9EAD6)](https://www.npmjs.com/package/@sonnevhq/mcp-proxy) |
+| [`@sonnevhq/gate-connect`](./packages/gate-connect) | Embeddable hosted OAuth consent SDK & `<sonnev-gate-connect>` Web Component (React, Vue, Svelte, HTML) | [![npm](https://img.shields.io/npm/v/@sonnevhq/gate-connect?style=flat-square&labelColor=181818&color=F9EAD6)](https://www.npmjs.com/package/@sonnevhq/gate-connect) |
 
 ---
 
-## Direct Gateway API Inspection
+## MCP Capabilities
 
-You can also interact directly with the Gateway API if you are building custom language adapters:
-
-- `POST /api/v1/actions/check`: Check action and evaluate against policies.
-- `POST /api/v1/actions/:id/result`: Report execution output and duration.
-- `GET /api/v1/actions/:id`: Check status of pending approval.
-- `GET /api/v1/audit/verify`: Verify the integrity of the SHA-256 hash chain.
+| Surface | Details |
+| :--- | :--- |
+| **Tools (4)** | `list_connections`, `get_agent_access`, `find_available_actions`, `execute_action` |
+| **Resources (2)** | `gate://providers`, `gate://access-summary` |
+| **Prompts (2)** | `plan_governed_action`, `audit_agent_access` |
+| **Built-In + Custom Apps** | 9 built-in providers (Gmail, Google Calendar, Google Drive, Slack, GitHub, Linear, Notion, Stripe, HubSpot) + Custom REST APIs, OpenAPI 3.0/3.1 JSON imports, and Custom Remote MCP servers |
+| **Policy Templates** | 18 reusable templates + 6 one-click baseline profiles (`personal`, `startup`, `finance`, `engineering`, `support`, `enterprise`) |
 
 ---
 
-## License
+## Trust, Security & Cryptographic Invariants
 
-Apache-2.0 © [SONNEV](https://sonnev.com)
+- **Fail-Closed Execution Boundary**: Network partitions, policy errors, quota trips, or expired approvals reject execution fail-closed before touching upstream APIs.
+- **OAuth 2.1 Security Invariants**: RFC 9728 (`/.well-known/oauth-protected-resource`), RFC 8414 (`/.well-known/oauth-authorization-server`, PKCE `S256`), and RFC 7591 Dynamic Client Registration. Header-only `Authorization: Bearer` authentication; query-string tokens are strictly rejected (`400`).
+- **AES-256-GCM Credential Vault**: Upstream OAuth tokens and API keys are encrypted at rest with tenant/connection AAD binding and never exposed to agents, prompts, or audit logs.
+- **SSRF & Schema-Hash Pinning**: Custom REST/OpenAPI/MCP apps enforce HTTPS-only SSRF blocking (blocking private IPs, cloud metadata, DNS rebinding, and redirects) and SHA-256 schema-hash pinning against tool rug-pulls.
+- **Tamper-Evident Evidence**: Every decision appends to a sequential SHA-256 hash-chained audit ledger and issues offline-verifiable Ed25519 receipts (`https://gate.sonnev.com/.well-known/sonnev-gate-keys.json`).
+
+---
+
+## Documentation & Links
+
+- **Product & Console:** [gate.sonnev.com](https://gate.sonnev.com)
+- **Developer Docs:** [gate.sonnev.com/docs](https://gate.sonnev.com/docs)
+- **Interactive Tutorial:** [contact.sonnev.com/tutorials#gate](https://contact.sonnev.com/tutorials#gate)
+- **Extended Docs, FAQ & Legal:** [contact.sonnev.com/docs/gate](https://contact.sonnev.com/docs/gate) · [Privacy](https://contact.sonnev.com/legal/privacy#gate) · [Terms](https://contact.sonnev.com/legal/terms#gate)
+- **LobeHub Marketplace:** [lobehub.com/mcp/sonnev-gate-mcp](https://lobehub.com/mcp/sonnev-gate-mcp)
+- **AI / LLM Spec:** [gate.sonnev.com/llms.txt](https://gate.sonnev.com/llms.txt) · [gate.sonnev.com/llms-full.txt](https://gate.sonnev.com/llms-full.txt)
+- **Architecture:** [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)
+
+---
+
+## More by SONNEV
+
+| Product | Description | Link |
+| :--- | :--- | :--- |
+| **ZREA** | Zero-bloat reverse-engineering engine — 5-tool MCP (`2,154 B`), universal `SKILL.md`, SQLite cache & clean-room parity verifier (MIT OSS) | [zrea.sonnev.com](https://zrea.sonnev.com) · [GitHub](https://github.com/SonnevCo/zrea) |
+| **Nodal** | Universal AI capability registry, CLI (`@sonnevhq/nodal`), and MCP gateway indexing 1,663+ verified skills & MCPs | [nodal.sonnev.com](https://nodal.sonnev.com) · [GitHub](https://github.com/SonnevCo/nodal-cli) |
+| **Ghostwriter** | Strategic communication & negotiation engine with voice calibration and human-in-the-loop sending | [ghostwriter.sonnev.com](https://ghostwriter.sonnev.com) |
+| **Messiah** | Personal AI assistant on Telegram (`@usemessiah_bot`) and mobile with 1,000+ OAuth apps and one-tap Approve/Deny gates | [messiah.sonnev.com](https://messiah.sonnev.com) |
+| **ScaleWithMotion** | High-retention video production studio & AI Shorts repurposing pipeline | [scalewithmotion.sonnev.com](https://scalewithmotion.sonnev.com) |
+| **Campwork** | Curated university student freelance marketplace with milestone escrow | [campwork.site](https://campwork.site) |
+
+---
+
+<p align="center">
+  Built and maintained by <a href="https://sonnev.com"><strong>SONNEV</strong></a> (<a href="https://github.com/SonnevCo">@SonnevCo</a> · <a href="https://x.com/sonnevhq">@sonnevhq</a>) · Maintainer: <a href="https://github.com/some1-ops">@some1-ops</a><br/>
+  <sub>Apache-2.0 License © SONNEV</sub>
+</p>

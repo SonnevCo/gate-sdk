@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="SONNEV Gate — Agents act. Gate decides.">
+  <defs>
+    <linearGradient id="bgL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF8F5"/>
+      <stop offset="60%" stop-color="#F3EFE8"/>
+      <stop offset="100%" stop-color="#ECE6DC"/>
+    </linearGradient>
+    <radialGradient id="glowL" cx="84%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#B39C89" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#B39C89" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="340" rx="26" fill="url(#bgL)"/>
+  <rect width="1200" height="340" rx="26" fill="url(#glowL)"/>
+  <rect x="1" y="1" width="1198" height="338" rx="25" fill="none" stroke="rgba(18,20,24,0.14)" stroke-width="1.5"/>
+
+  <rect x="56" y="46" width="290" height="28" rx="14" fill="rgba(18,20,24,0.06)" stroke="rgba(18,20,24,0.14)"/>
+  <circle cx="74" cy="60" r="4" fill="#1F7A4C"/>
+  <text x="88" y="64" fill="#181818" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="1.4">SONNEV GATE · AGENT CONTROL PLANE</text>
+
+  <text x="56" y="142" fill="#0A0B0D" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="60" font-weight="600" letter-spacing="-2.2">Agents act. Gate decides.</text>
+  <text x="56" y="184" fill="#4A4D57" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="19">Deterministic policy engine, human-in-the-loop approvals, OAuth 2.1 MCP gateway,</text>
+  <text x="56" y="210" fill="#4A4D57" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="19">and tamper-evident Ed25519 + SHA-256 audit receipts for autonomous AI agents.</text>
+
+  <g transform="translate(56, 246)" font-family="ui-monospace, Menlo, monospace" font-size="12.5">
+    <rect width="168" height="38" rx="19" fill="rgba(31,122,76,0.12)" stroke="rgba(31,122,76,0.35)"/>
+    <text x="84" y="23.5" text-anchor="middle" fill="#18603C">FAIL-CLOSED</text>
+
+    <rect x="180" width="206" height="38" rx="19" fill="#FFFFFF" stroke="rgba(18,20,24,0.14)"/>
+    <text x="283" y="23.5" text-anchor="middle" fill="#121418">OAUTH 2.1 + STDIO MCP</text>
+
+    <rect x="398" width="194" height="38" rx="19" fill="#FFFFFF" stroke="rgba(18,20,24,0.14)"/>
+    <text x="495" y="23.5" text-anchor="middle" fill="#121418">ED25519 + SHA-256</text>
+
+    <rect x="604" width="150" height="38" rx="19" fill="#FFFFFF" stroke="rgba(18,20,24,0.14)"/>
+    <text x="679" y="23.5" text-anchor="middle" fill="#6E5B4B">APACHE-2.0</text>
+  </g>
+
+  <g transform="translate(848, 52)">
+    <rect width="296" height="236" rx="20" fill="#FFFFFF" stroke="rgba(18,20,24,0.14)"/>
+    <text x="20" y="30" fill="#5F636E" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="1.2">EXECUTION BARRIER</text>
+    <line x1="20" y1="44" x2="276" y2="44" stroke="rgba(18,20,24,0.08)"/>
+
+    <rect x="20" y="60" width="256" height="44" rx="10" fill="rgba(31,122,76,0.08)" stroke="rgba(31,122,76,0.28)"/>
+    <text x="34" y="79" fill="#121418" font-family="ui-monospace, Menlo, monospace" font-size="11.5">transfer($250)</text>
+    <text x="262" y="79" text-anchor="end" fill="#18603C" font-family="ui-monospace, Menlo, monospace" font-size="10.5">ALLOW · 9µs</text>
+    <text x="34" y="95" fill="#5F636E" font-family="ui-monospace, Menlo, monospace" font-size="10">rule: amount &lt;= $500 ceiling</text>
+
+    <rect x="20" y="114" width="256" height="44" rx="10" fill="rgba(179,156,137,0.14)" stroke="rgba(179,156,137,0.4)"/>
+    <text x="34" y="133" fill="#121418" font-family="ui-monospace, Menlo, monospace" font-size="11.5">transfer($2,850)</text>
+    <text x="262" y="133" text-anchor="end" fill="#7A5A3E" font-family="ui-monospace, Menlo, monospace" font-size="10.5">APPROVAL</text>
+    <text x="34" y="149" fill="#5F636E" font-family="ui-monospace, Menlo, monospace" font-size="10">paused -&gt; Slack / Telegram / Web</text>
+
+    <rect x="20" y="168" width="256" height="48" rx="10" fill="rgba(196,75,61,0.08)" stroke="rgba(196,75,61,0.3)"/>
+    <text x="34" y="187" fill="#121418" font-family="ui-monospace, Menlo, monospace" font-size="11.5">sql("DROP TABLE users")</text>
+    <text x="262" y="187" text-anchor="end" fill="#B5382B" font-family="ui-monospace, Menlo, monospace" font-size="10.5">DENIED</text>
+    <text x="34" y="203" fill="#5F636E" font-family="ui-monospace, Menlo, monospace" font-size="10">receipt: ed25519_7c4f...a91e</text>
+  </g>
+</svg>
