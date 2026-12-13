@@ -8,7 +8,7 @@
     "source": "github"
   },
   "websiteUrl": "https://gate.sonnev.com",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "remotes": [
     {
       "type": "streamable-http",
@@ -19,7 +19,7 @@
     {
       "registryType": "npm",
       "identifier": "@sonnevhq/mcp-proxy",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
