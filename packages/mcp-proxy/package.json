@@ -38,7 +38,7 @@
     "@sonnevhq/gate": "workspace:*"
   },
   "devDependencies": {
-    "@types/node": "^22.13.0",
+    "@types/node": "^26.6.12",
     "typescript": "^5.7.3",
     "vitest": "^3.0.5"
   },
