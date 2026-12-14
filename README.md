@@ -13,6 +13,7 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-7FC8A0?style=flat-square&labelColor=181818" alt="License: Apache-2.0" /></a>
   <a href="https://gate.sonnev.com/docs"><img src="https://img.shields.io/badge/MCP-OAuth%202.1%20HTTP%20%2B%20Stdio-F5F1EA?style=flat-square&labelColor=181818" alt="MCP Support" /></a>
   <a href="https://lobehub.com/mcp/sonnev-gate-mcp"><img src="https://lobehub.com/badge/mcp/sonnev-gate-mcp" alt="LobeHub MCP Badge" /></a>
+  <a href="https://glama.ai/mcp/servers/SonnevCo/gate-sdk"><img src="https://glama.ai/mcp/servers/SonnevCo/gate-sdk/badges/score.svg" alt="SONNEV Gate Glama MCP Server" /></a>
 </p>
 
 <p align="center">
@@ -166,6 +167,14 @@ await openGateConnect({
 - **AES-256-GCM Credential Vault**: Upstream OAuth tokens and API keys are encrypted at rest with tenant/connection AAD binding and never exposed to agents, prompts, or audit logs.
 - **SSRF & Schema-Hash Pinning**: Custom REST/OpenAPI/MCP apps enforce HTTPS-only SSRF blocking (blocking private IPs, cloud metadata, DNS rebinding, and redirects) and SHA-256 schema-hash pinning against tool rug-pulls.
 - **Tamper-Evident Evidence**: Every decision appends to a sequential SHA-256 hash-chained audit ledger and issues offline-verifiable Ed25519 receipts (`https://gate.sonnev.com/.well-known/sonnev-gate-keys.json`).
+
+---
+
+## MCP Directories & Online Inspector
+
+- **Glama MCP Server Listing:** [glama.ai/mcp/servers/SonnevCo/gate-sdk](https://glama.ai/mcp/servers/SonnevCo/gate-sdk) — browse SONNEV Gate's MCP surface, check its quality score, or inspect it online with [MCP Inspector](https://glama.ai/mcp/inspector).
+- **LobeHub MCP Marketplace:** [lobehub.com/mcp/sonnev-gate-mcp](https://lobehub.com/mcp/sonnev-gate-mcp)
+- **Official MCP Registry:** `io.github.SonnevCo/gate-sdk`
 
 ---
 
