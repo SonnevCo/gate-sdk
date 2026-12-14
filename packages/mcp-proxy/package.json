@@ -1,6 +1,6 @@
 {
   "name": "@sonnevhq/mcp-proxy",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "mcpName": "io.github.SonnevCo/gate-sdk",
   "description": "Model Context Protocol (MCP) and inline HTTP governance proxy CLI for Sonnev Gate",
   "type": "module",

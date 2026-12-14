@@ -1,15 +1,52 @@
 {
-  "author": "Sonnev",
+  "author": "SONNEV",
   "authorUrl": "https://github.com/SonnevCo",
   "category": "developer",
   "cloudEndpoint": "https://gate.sonnev.com/api/v1/mcp",
-  "stdio": {
-    "command": "npx",
-    "args": [
-      "-y",
-      "@sonnevhq/mcp-proxy"
-    ]
-  },
+  "repository": "https://github.com/SonnevCo/gate-sdk",
+  "license": "Apache-2.0",
+  "deploymentOptions": [
+    {
+      "connection": {
+        "type": "http",
+        "url": "https://gate.sonnev.com/api/v1/mcp"
+      },
+      "description": "Connect directly to the hosted SONNEV Gate OAuth 2.1 Streamable HTTP MCP control plane.",
+      "installationMethod": "http",
+      "isRecommended": true
+    },
+    {
+      "connection": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@sonnevhq/mcp-proxy"
+        ]
+      },
+      "description": "Run the local SONNEV Gate stdio MCP governance server & upstream proxy via npx ('npx -y @sonnevhq/mcp-proxy') for offline policy evaluation, parameter redaction, Ed25519 receipt verification, and optional Control Plane enforcement.",
+      "installationDetails": {
+        "packageName": "@sonnevhq/mcp-proxy"
+      },
+      "installationMethod": "npm",
+      "isRecommended": false,
+      "systemDependencies": [
+        {
+          "checkCommand": "node --version",
+          "installInstructions": {
+            "macos": "Install Node.js via Homebrew: brew install node",
+            "manual": "Visit https://nodejs.org/en/download/ to download and install Node.js (>= 18)",
+            "windows": "Download and install Node.js from https://nodejs.org/en/download/",
+            "linux_debian": "Install Node.js 18+ via NodeSource or nvm"
+          },
+          "name": "nodejs",
+          "requiredVersion": ">=18",
+          "type": "runtime",
+          "versionParsingRequired": true
+        }
+      ]
+    }
+  ],
   "description": "Universal control plane for autonomous AI agents. Govern Gmail, Slack, GitHub, Stripe, Linear, Notion, HubSpot, and custom REST/OpenAPI/MCP apps behind deterministic policies, human-in-the-loop approvals, an AES-256-GCM credential vault, and Ed25519 signed receipts.",
   "homepage": "https://gate.sonnev.com",
   "icon": "https://gate.sonnev.com/icon-512.png",
@@ -136,5 +173,5 @@
       }
     }
   ],
-  "version": "0.2.3"
+  "version": "0.2.4"
 }

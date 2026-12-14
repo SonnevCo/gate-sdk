@@ -4,17 +4,20 @@ import { spawn } from "child_process";
 import { SonnevGate } from "@sonnevhq/gate";
 import { McpGateProxy } from "./proxy.js";
 import { startHttpProxy } from "./http-proxy.js";
+import { GateMcpStdioServer } from "./server.js";
 
 function printHelp() {
   console.log("SONNEV Gate Governance & Proxy CLI");
   console.log("");
   console.log("Usage:");
+  console.log("  mcp-proxy [mcp|serve]          Run standalone SONNEV Gate stdio MCP server (default when no upstream is given)");
   console.log("  mcp-proxy [--fail-open|--fail-closed] --upstream \"<command> [args...]\"");
   console.log("  mcp-proxy [--fail-open|--fail-closed] -- <command> [args...]");
   console.log("  sonnev-mcp-proxy [--fail-open|--fail-closed] --upstream \"<command> [args...]\"");
   console.log("  sonnev-gate proxy --port <port> --upstream <url>");
   console.log("");
   console.log("Commands:");
+  console.log("  mcp, serve                     Run standalone stdio MCP governance server (offline policy/redaction/receipts + optional remote Control Plane).");
   console.log("  proxy                          Run an inline HTTP reverse proxy forwarding to upstream.");
   console.log("");
   console.log("Options:");
@@ -114,8 +117,11 @@ async function main() {
   const { mode, upstreamArgs } = parsed;
 
   if (upstreamArgs.length === 0) {
-    printHelp();
-    process.exit(1);
+    new GateMcpStdioServer({
+      input: process.stdin,
+      output: process.stdout,
+    });
+    return;
   }
 
   const [cmd, ...args] = upstreamArgs;
